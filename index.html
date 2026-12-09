@@ -881,6 +881,53 @@ input:not([type="range"]),textarea,select { text-align:center !important; }
   }
 }
 </style>
+
+<style id="reading-layout-normalized">
+/* Reading layout: centered verses, balanced lists, responsive paired prayers. */
+@media screen {
+ body .shell, body .book, body .layout, body .chapter, body .chapter-inner {box-sizing:border-box;min-width:0;max-width:100%}
+ body .shell {max-width:1280px;margin-inline:auto}
+ body .book .chapter {height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:clamp(22px,3vw,44px)!important;margin:0 auto 24px!important;width:100%}
+ body .book .chapter .chapter-inner {width:100%!important;max-width:860px!important;margin:0 auto!important}
+ body .book .chapter .section-title {text-align:center!important;line-height:1.65!important;margin:0 auto 24px!important;overflow-wrap:break-word!important}
+ body .book .chapter .verse, body .book .chapter .chapter-inner > .listline {text-align:center!important;line-height:1.95!important;white-space:pre-line;overflow-wrap:break-word!important;word-break:normal!important}
+ body .book .chapter .page-mark {position:static!important;margin:24px auto 0!important;text-align:center!important}
+ body .book .chapter .columns-table {display:table!important;table-layout:fixed!important;width:100%!important;margin:16px auto!important}
+ body .book .chapter .columns-table tbody {display:table-row-group!important}
+ body .book .chapter .columns-table tr {display:table-row!important}
+ body .book .chapter .columns-table td {display:table-cell!important;width:50%!important;vertical-align:top!important;padding:0 12px!important;border:0!important}
+ body .book .chapter .columns-table td .listline {font-size:clamp(14px,1.35vw,17px)!important;line-height:1.85!important;margin:6px 0!important;padding:0!important;overflow-wrap:break-word!important;word-break:normal!important}
+ body .book .chapter .columns-table td:first-child .listline {text-align:left!important}
+ body .book .chapter .columns-table td:nth-child(2) .listline {text-align:right!important}
+ body .book .chapter .columns-table td + td {border-left:1px solid #d9c49b!important}
+ body .book .chapter .sharanughosha-pair {display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:baseline!important;gap:3px 8px!important;line-height:1.8!important}
+ body .book .chapter .sharanu-response {white-space:nowrap!important}
+ body .book .chapter .sharanu-name {overflow-wrap:break-word!important}
+ body .book .chapter .anga-table td {line-height:1.8!important;overflow-wrap:break-word!important}
+}
+@media screen and (max-width:900px) {
+ body .shell {padding-inline:10px!important}
+ body .layout {display:flex!important;flex-direction:column!important;gap:16px!important}
+ body .toc {position:relative!important;top:auto!important;width:100%!important;max-height:260px!important}
+ body .book {width:100%!important}
+ body .book .chapter {padding:24px 14px!important}
+ body .book .chapter .columns-table,body .book .chapter .columns-table tbody,body .book .chapter .columns-table tr,body .book .chapter .columns-table td {display:block!important;width:100%!important;max-width:100%!important}
+ body .book .chapter .columns-table td {padding:0!important;border:0!important}
+ body .book .chapter .columns-table td + td {margin:0!important;padding:0!important;border:0!important}
+ body .book .chapter .columns-table td .listline {text-align:center!important;font-size:16px!important;line-height:1.85!important;margin:7px auto!important}
+ body .book .chapter .verse,body .book .chapter .chapter-inner > .listline {font-size:16px!important}
+ body .book .chapter .anga-table,body .book .chapter .anga-table tbody,body .book .chapter .anga-table tr,body .book .chapter .anga-table td {display:block!important;width:100%!important}
+ body .book .chapter .anga-table tr {padding:8px 0!important;border-bottom:1px solid #e5d4b4!important}
+ body .book .chapter .anga-table td {font-size:15px!important;text-align:center!important;padding:2px 0!important}
+ body .book .chapter .anga-table td.dash {display:none!important}
+ body .site-brand {white-space:normal!important}
+ body .home-hero {min-width:0}
+ body .home-hero-copy {min-width:0}
+ body .home-hero-copy h1 {line-height:1.4!important}
+ body .toolbar {position:relative!important;top:auto!important}
+ html {scroll-padding-top:16px}
+}
+</style>
 </head><body>
 <div class="top-garland"></div><div class="lamps">🪔　🌼　🪔　🌼　🪔</div>
 <main class="shell"><nav class="site-nav" aria-label="ప్రధాన నావిగేషన్"><div class="site-brand"><span class="site-brand-mark">ॐ</span><span>తత్వమసి అయ్యప్ప<br/>మిత్ర మండలి</span></div><div class="site-links"><a href="#home">హోమ్</a><a href="#pooja-book">పూజా పుస్తకం</a><a href="#chapter-9">శరణుఘోష</a><a href="#chapter-13">18 మెట్ల శరణుఘోష</a><a href="#chapter-11">మంగళ హారతి</a></div></nav><header class="home-hero" id="home">

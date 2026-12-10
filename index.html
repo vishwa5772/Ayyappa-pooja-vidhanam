@@ -1294,4 +1294,34 @@ if('IntersectionObserver' in window){
 }
 </script><script>
 (()=>{const mq=matchMedia('(max-width:760px)'),toc=document.querySelector('.toc'),toggle=document.querySelector('.toolbar button:nth-child(2)');if(!toc||!toggle)return;toggle.setAttribute('aria-expanded','true');function sync(){toggle.setAttribute('aria-expanded',String(!toc.classList.contains('hidden')))}function setup(){toc.classList.toggle('hidden',mq.matches);sync()}setup();mq.addEventListener('change',setup);toggle.addEventListener('click',()=>{sync();if(mq.matches&&!toc.classList.contains('hidden'))toc.scrollIntoView({block:'nearest'})});toc.addEventListener('click',e=>{if(mq.matches&&e.target.closest('a')){toc.classList.add('hidden');sync()}})})();
+</script><style id="clean-artwork-crops-v3">
+html body .home-hero:after,html body .home-section-heading:after{background-image:var(--clean-bell,none)!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important}
+html body .book .chapter .devotional-divider{background-image:none!important}
+html body .book .chapter .devotional-divider:not(:has(svg)){background-image:var(--clean-bell,none)!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important}
+.art-crop{overflow:hidden!important}
+</style><script id="clean-artwork-crops-v3-script">
+(function(){
+const images=new Map(), crops=new Map();
+function load(src){if(!images.has(src))images.set(src,new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src}));return images.get(src)}
+async function crop(src,box,sw,sh){
+const key=[src,box,sw,sh].join('|');if(crops.has(key))return crops.get(key);
+const task=(async()=>{const im=await load(src),[x,y,w,h]=box;
+const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});
+ctx.drawImage(im,x*im.naturalWidth/sw,y*im.naturalHeight/sh,w*im.naturalWidth/sw,h*im.naturalHeight/sh,0,0,w,h);
+const pixels=ctx.getImageData(0,0,w,h),d=pixels.data,n=w*h,seen=new Uint8Array(n),queue=new Int32Array(n),parts=[];
+let transparent=0;for(let i=0;i<n;i++)if(d[i*4+3]<32)transparent++;
+if(transparent<n*.03)return null;
+for(let i=0;i<n;i++){if(seen[i]||d[i*4+3]<32)continue;let head=0,tail=1;queue[0]=i;seen[i]=1;let l=w,t=h,r=0,b=0;
+while(head<tail){const p=queue[head++],px=p%w,py=(p/w)|0;l=Math.min(l,px);r=Math.max(r,px);t=Math.min(t,py);b=Math.max(b,py);
+for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=px+dx,ny=py+dy;if(nx<0||nx>=w||ny<0||ny>=h)continue;const q=ny*w+nx;if(!seen[q]&&d[q*4+3]>=32){seen[q]=1;queue[tail++]=q}}}
+parts.push({l,t,r,b,area:tail});}
+if(!parts.length)return null;parts.sort((a,b)=>b.area-a.area);const main=parts[0];let l=main.l,t=main.t,r=main.r,b=main.b;
+for(const p of parts.slice(1)){const gx=Math.max(main.l-p.r,p.l-main.r,0),gy=Math.max(main.t-p.b,p.t-main.b,0);
+if(gx<=5&&gy<=5&&p.area>=Math.max(12,main.area*.001)){l=Math.min(l,p.l);t=Math.min(t,p.t);r=Math.max(r,p.r);b=Math.max(b,p.b)}}
+l=Math.max(0,l-2);t=Math.max(0,t-2);r=Math.min(w-1,r+2);b=Math.min(h-1,b+2);
+const out=document.createElement('canvas');out.width=r-l+1;out.height=b-t+1;out.getContext('2d').drawImage(c,l,t,out.width,out.height,0,0,out.width,out.height);
+return {url:out.toDataURL('image/png'),w:out.width,h:out.height};})();crops.set(key,task);return task}
+async function run(){const nodes=[...document.querySelectorAll('svg.art-crop')];await Promise.allSettled(nodes.map(async svg=>{const el=svg.querySelector('image');if(!el)return;const box=svg.getAttribute('viewBox').split(/\s+/).map(Number);const result=await crop(el.getAttribute('href'),box,Number(el.getAttribute('width')),Number(el.getAttribute('height')));if(!result)return;el.setAttribute('href',result.url);el.setAttribute('width',result.w);el.setAttribute('height',result.h);svg.setAttribute('viewBox','0 0 '+result.w+' '+result.h);if(svg.classList.contains('chapter-bell'))document.documentElement.style.setProperty('--clean-bell','url("'+result.url+'")')}));}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
+})();
 </script></body></html>

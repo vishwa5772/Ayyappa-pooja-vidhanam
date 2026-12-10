@@ -1028,6 +1028,31 @@ body .book article:is(#chapter-4,#chapter-4-continued,#chapter-6,#chapter-6-cont
 body .book article:is(#chapter-4,#chapter-4-continued,#chapter-6,#chapter-6-continued,#chapter-8,#chapter-8-continued) .columns-table td .listline {font-size:21px!important;line-height:1.9!important;margin:0 auto!important;padding:9px 0!important;text-align:center!important}
 body .book article:is(#chapter-4,#chapter-4-continued,#chapter-6,#chapter-6-continued,#chapter-8,#chapter-8-continued) .chapter-inner > .listline {font-size:19px!important;line-height:1.9!important}
 }
+</style><style id="uniform-site-typography">
+@media screen {
+body {--reading-size:20px;--heading-size:26px;--ui-size:16px;font-size:var(--reading-size);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html body .book .chapter[id] .chapter-inner :is(p,li,td,th,.listline,.verse,.anga-pair,.sharanughosha-pair,.sharanu-name,.sharanu-response,.mantra,.action,.step-card p,.step-closing p),
+html body .book .chapter[id] .chapter-inner .columns-table td .listline,
+html body .book .chapter[id] .chapter-inner .anga-table td,
+html body .book .chapter[id] .chapter-inner > .listline {font-size:var(--reading-size)!important;line-height:1.9!important;letter-spacing:normal!important;overflow-wrap:break-word!important;word-break:normal!important}
+html body .book .chapter[id] .chapter-inner :is(h1,h2,h3,h4,.section-title,.step-card h3){font-size:var(--heading-size)!important;line-height:1.6!important;letter-spacing:normal!important}
+html body .book .chapter[id] .page-mark {font-size:var(--ui-size)!important;line-height:1.7!important;letter-spacing:normal!important}
+html body :is(.site-brand,.site-links a,.mobile-pooja-link,.toolbar button,.toolbar #pct,.toc a,.home-section-card strong,.home-section-card small,.hero-primary,.hero-secondary,.home-section-heading small,.closing-copy small,.closing-copy p,.footer p){font-size:var(--ui-size)!important;line-height:1.65!important;letter-spacing:normal!important}
+html body :is(.home-hero-copy .hero-subtitle,.hero-blessing,.footer strong){font-size:var(--reading-size)!important;line-height:1.8!important;letter-spacing:normal!important}
+html body :is(.home-section-heading h2,.closing-copy h2,.toc h2,.home-hero-copy .hero-subtitle:first-of-type){font-size:var(--heading-size)!important;line-height:1.55!important}
+html body .home-section-card{height:auto!important;min-height:112px!important}
+html body .book .chapter[id] .sharanughosha-pair{flex-wrap:wrap!important}
+}
+@media screen and (max-width:900px){
+body{--reading-size:21px;--heading-size:24px;--ui-size:15px}
+html body .book .chapter[id] .chapter-inner .columns-table td .listline{padding:8px 0!important;margin:0 auto!important;text-align:center!important}
+html body .book .chapter[id] .chapter-inner .anga-table td{padding:3px 0!important}
+html body .book .chapter[id] .chapter-inner .sharanu-response{white-space:nowrap!important}
+html body .site-brand{min-width:0}
+html body .toolbar{flex-wrap:wrap!important}
+html body .toolbar input{min-width:45px!important}
+html body .home-section-card{min-height:120px!important}
+}
 </style></head><body>
 <div class="top-garland"></div><div class="lamps">🪔　🌼　🪔　🌼　🪔</div>
 <main class="shell"><nav class="site-nav" aria-label="ప్రధాన నావిగేషన్"><div class="site-brand"><span class="site-brand-mark">ॐ</span><span>తత్వమసి అయ్యప్ప<br/>మిత్ర మండలి</span></div><div class="site-links"><a href="#home">హోమ్</a><a href="#pooja-book">పూజా పుస్తకం</a><a href="#chapter-9">శరణుఘోష</a><a href="#chapter-13">18 మెట్ల శరణుఘోష</a><a href="#chapter-11">మంగళ హారతి</a></div><a class="mobile-pooja-link" href="#pooja-book">పూజా పుస్తకం</a></nav><header class="home-hero" id="home">

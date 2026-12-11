@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vishwa5772.github.io/Ayyappa-pooja-vidhanam/sitemap.xml
